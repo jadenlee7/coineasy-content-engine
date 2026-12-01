@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="docs/brand/coineasy-logo-oct.svg" alt="CoinEasy" width="280">
+</p>
+
+# CoinEasy Content Engine · 코인이지 콘텐츠 엔진
+
+**한국어** · **English**
+
+웹3 클라이언트용 한국어 콘텐츠를 생성합니다. 이 README에 확인된 클라이언트는 Yellow, Squid, OriginTrail, Babylon입니다.
+
+Korean content generation for CoinEasy’s Web3 clients. Clients confirmed in this README: Yellow, Squid, OriginTrail, and Babylon.
+
+[웹사이트](https://www.coineasy.xyz/) · [인사이트](https://insights.coineasy.xyz/) · [배우기](https://learn.coineasy.xyz/) · [X](https://x.com/Coiniseasy) · [텔레그램](https://t.me/coiniseasy) · [YouTube](https://www.youtube.com/@CoinEasy)
+
+---
+
 # CoinEasy Content Engine
 
 > **Multi-tenant Korean content generation for Web3 clients.**  
