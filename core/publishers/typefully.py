@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 import httpx
 
+from core.link_spacing import space_after_links
 from core.publishers.base import Publisher
 
 
@@ -27,8 +28,9 @@ def _build_x_post(payload: dict[str, Any]) -> str:
     that include URLs via the API for unverified developer apps. The Typefully
     draft can be edited manually if a URL is desired.
     """
-    headline = _normalize_newlines((payload.get("headline") or "").strip())
-    summary = _normalize_newlines((payload.get("summary") or "").strip())
+    # 2026-12-04: space a Korean particle off a link/domain/#hashtag before the 280-char budget is computed.
+    headline = space_after_links(_normalize_newlines((payload.get("headline") or "").strip()))
+    summary = space_after_links(_normalize_newlines((payload.get("summary") or "").strip()))
     hashtags_list = payload.get("hashtags") or []
     hashtags = " ".join(h for h in hashtags_list if h).strip()
 
