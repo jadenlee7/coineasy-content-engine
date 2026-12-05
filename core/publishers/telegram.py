@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 import httpx
 
+from core.link_spacing import space_after_links
 from core.publishers.base import Publisher
 
 
@@ -31,9 +32,11 @@ def _esc(s: str) -> str:
 
 
 def _build_message(payload: dict[str, Any]) -> str:
-    headline = _normalize_newlines((payload.get("headline") or "").strip())
-    summary = _normalize_newlines((payload.get("summary") or "").strip())
-    body = _normalize_newlines((payload.get("body") or "").strip())
+    # 2026-12-04: never glue a Korean particle to a link/domain/#hashtag ('squid.inc에서' -> 'squid.inc 에서').
+    # Spaced on the raw fields, before HTML escaping, so '&' inside a URL is never touched.
+    headline = space_after_links(_normalize_newlines((payload.get("headline") or "").strip()))
+    summary = space_after_links(_normalize_newlines((payload.get("summary") or "").strip()))
+    body = space_after_links(_normalize_newlines((payload.get("body") or "").strip()))
     hashtags_list = payload.get("hashtags") or []
     hashtags = " ".join(h for h in hashtags_list if h).strip()
     source_urls = payload.get("source_urls") or []
